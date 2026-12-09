@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+    - name: Documentation
+      url: https://docs.mirotalk.com/mirotalk-desktop/
+      about: Features, supported servers, configuration and troubleshooting tips.
     - name: Community Forum
       url: https://discord.gg/rgGYfeYW3N
       about: Ask questions and get help from the community.

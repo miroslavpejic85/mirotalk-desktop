@@ -29,21 +29,11 @@ meetings open in your browser.
 ## Install
 
 Download the latest installer from
-[**Releases**](https://github.com/miroslavpejic85/mirotalk-desktop/releases):
+[**Releases**](https://github.com/miroslavpejic85/mirotalk-desktop/releases/latest):
 
 | Windows 10/11 | macOS 10.15+ | Linux |
 | --- | --- | --- |
 | `.msi` or `-setup.exe` | `.dmg` (Apple Silicon and Intel) | `.deb`, `.rpm` or `.AppImage` |
-
-<details>
-<summary>Linux tray notes</summary>
-
-- The tray needs an AppIndicator-capable desktop. On GNOME, install the
-  *AppIndicator and KStatusNotifierItem Support* extension.
-- The Linux tray icon has no click event: use the tray **menu** → *Open MiroTalk Desktop*,
-  or the global shortcut.
-
-</details>
 
 ## Quick start
 
@@ -51,72 +41,11 @@ Download the latest installer from
 2. **Add your server** with *Add server…*, or keep the public demo servers to try it out.
 3. **Click Create Meeting.** Copy the invite link and start. That's it.
 
-<details>
-<summary><b>All features</b></summary>
+## Documentation
 
-- **Tray popup.** Click the tray icon for a compact popup. Closing it keeps the app running;
-  quit from the tray menu.
-- **Create meeting.** Pick a server, keep the unguessable room or rename it, set mic/camera,
-  then copy or email the invite link and start.
-- **Instant meeting** from the tray menu, on your default server. The invite link is copied
-  to your clipboard automatically.
-- **Join meeting.** Paste any meeting link (opened exactly as shared, including passwords or
-  encryption keys) or type a room name and pick a server.
-- **Recent meetings.** Rejoin, copy the invite link, or remove entries. Only clean invite
-  links are stored, never your name.
-- **Servers.** Any number of instances of each service, with online/offline status, an Open
-  button, reordering and a default server.
-- **Who is online (CME).** With the server's API key, see who is online and call them in
-  one click.
-- **Quick links.** Google Meet, Zoom, Teams or any URL, app links like `zoommtg:` and
-  `msteams:`, or installed applications.
-- **Desktop integration.** Notifications, launch at login (starts hidden in the tray),
-  configurable global shortcut, single instance, light/dark/system themes.
-- **Privacy.** No account, no telemetry. Network requests only go to servers you add, and only
-  for the status checks you choose.
-
-</details>
-
-<details>
-<summary><b>Supported services</b></summary>
-
-| Service | Create / join | Status check | Extra |
-| --- | --- | --- | --- |
-| [MiroTalk SFU](https://github.com/miroslavpejic85/mirotalksfu) | ✅ name, mic, camera | `/stats` | |
-| [MiroTalk P2P](https://github.com/miroslavpejic85/mirotalk) | ✅ name, mic, camera | `/stats` | |
-| [MiroTalk C2C](https://github.com/miroslavpejic85/mirotalkc2c) | ✅ name | `/` | |
-| [MiroTalk BRO](https://github.com/miroslavpejic85/mirotalkbro) | ✅ broadcast + viewer link | `/api/v1/config` | |
-| [MiroTalk CME](https://github.com/miroslavpejic85/call-me) | ✅ room | `/` | Who is online (API key) |
-| [MiroTalk LK](https://github.com/miroslavpejic85/mirotalk-lk) | ✅ name, mic, camera | `/healthz` | |
-| [MiroTalk WEB](https://github.com/miroslavpejic85/mirotalkwebrtc) | open | `/` | |
-| Custom | open | `/` | |
-
-See [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md) for the exact URLs and source references,
-and for what a future unified messenger (contacts, presence, chat) would need on the backend.
-
-</details>
-
-<details>
-<summary><b>Configuration and self-hosting</b></summary>
-
-Everything is configurable in the app (⚙). Settings are stored as JSON in the OS config
-directory:
-
-| OS | Path |
-| --- | --- |
-| Windows | `%APPDATA%\com.mirotalk.desktop\config.json` |
-| macOS | `~/Library/Application Support/com.mirotalk.desktop/config.json` |
-| Linux | `~/.config/com.mirotalk.desktop/config.json` |
-
-The file never contains secrets. Invalid entries are dropped on load. If the file is
-corrupt, it is kept as `config.json.corrupt` and the app starts with defaults.
-
-**Self-hosting.** Use *Add server…* and enter your server URL, for example
-`https://meet.example.com`. HTTPS is required, except for `http://localhost`, because
-browsers block camera and microphone on plain HTTP. Sub-path deployments such as
-`https://example.com/sfu` are supported.
-
-</details>
+📖 **[docs.mirotalk.com/mirotalk-desktop](https://docs.mirotalk.com/mirotalk-desktop/)**: all
+features, supported MiroTalk products, self-hosted servers, configuration, Linux tray notes
+and first-launch tips.
 
 <details>
 <summary><b>Development</b></summary>
@@ -145,6 +74,8 @@ assets/         icon sources (SVG)
 
 Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before contributing. It explains the
 module boundaries and how to add a new MiroTalk project.
+[docs/INTEGRATIONS.md](docs/INTEGRATIONS.md) lists the exact URLs used for each project,
+with source references.
 
 **Releases.** Pushing a tag like `v0.1.0` runs
 [`.github/workflows/release.yml`](.github/workflows/release.yml). It builds Windows, macOS
