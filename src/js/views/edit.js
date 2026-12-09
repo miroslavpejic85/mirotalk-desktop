@@ -46,10 +46,10 @@ export function serverView(app, params) {
         );
         keyBox.replaceChildren();
         if (t.auth === 'apiKeyOptional') {
-            keyBox.append(
-                field('API key', keyInput, 'Kept in your OS keychain, never in the config file. Enables "who is online" for calling people.'),
-                existing?.hasApiKey ? toggle('Remove saved API key', state.removeKey, (v) => (state.removeKey = v)) : null,
-            );
+            keyBox.append(field('API key', keyInput, 'Kept in your OS keychain, never in the config file. Enables "who is online" for calling people.'));
+            if (existing?.hasApiKey) {
+                keyBox.append(toggle('Remove saved API key', state.removeKey, (v) => (state.removeKey = v)));
+            }
         }
         defaultBox.replaceChildren(
             t.capabilities.includes('createMeeting') ? toggle('Default for new meetings', state.makeDefault, (v) => (state.makeDefault = v)) : h('span'),

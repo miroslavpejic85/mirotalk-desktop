@@ -132,7 +132,7 @@ pub const CATALOG: &[ServiceType] = &[
         health_path: Some("/"),
         capabilities: &[Open, CreateMeeting, JoinMeeting, Presence],
         auth: AuthKind::ApiKeyOptional,
-        docs_url: "https://docs.mirotalk.com/mirotalk-call-me/",
+        docs_url: "https://docs.mirotalk.com/mirotalk-cme/",
     },
     ServiceType {
         kind: ServiceKind::Lk,
@@ -144,7 +144,7 @@ pub const CATALOG: &[ServiceType] = &[
         health_path: Some("/healthz"),
         capabilities: MEETING,
         auth: AuthKind::None,
-        docs_url: "https://docs.mirotalk.com/",
+        docs_url: "https://docs.mirotalk.com/mirotalk-lk/",
     },
     ServiceType {
         kind: ServiceKind::Web,
@@ -156,7 +156,7 @@ pub const CATALOG: &[ServiceType] = &[
         health_path: Some("/"),
         capabilities: &[Open],
         auth: AuthKind::None,
-        docs_url: "https://docs.mirotalk.com/mirotalk-webrtc/",
+        docs_url: "https://docs.mirotalk.com/mirotalk-web/",
     },
     ServiceType {
         kind: ServiceKind::Custom,

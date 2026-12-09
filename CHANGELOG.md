@@ -5,10 +5,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-09
+
 ### Changed
 
 - User documentation moved to [docs.mirotalk.com](https://docs.mirotalk.com/mirotalk-desktop/);
   the README keeps install, quick start and development notes.
+- Updated CME, WEB, LK and app documentation links to their current pages.
+- Updated the Tauri CLI dependency to 2.13.0.
+
+### Fixed
+
+- Removed the literal `null` shown in the API-key editor when adding a CME server.
 
 ## [0.1.0] - 2026-12-09
 

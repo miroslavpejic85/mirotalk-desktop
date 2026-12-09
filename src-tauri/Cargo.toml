@@ -1,6 +1,6 @@
 [package]
 name = "mirotalk-desktop"
-version = "0.1.0"
+version = "0.1.1"
 description = "MiroTalk Desktop - a lightweight tray companion for the MiroTalk ecosystem"
 authors = ["Miroslav Pejic <miroslav.pejic.85@gmail.com>"]
 license = "AGPL-3.0-only"

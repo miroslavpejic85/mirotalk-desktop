@@ -179,7 +179,7 @@ export function settingsView(app) {
                     'div',
                     { class: 'link-row' },
                     h('a', { href: '#', text: 'GitHub', onClick: (e) => (e.preventDefault(), app.run('open_link', { url: REPO })) }),
-                    h('a', { href: '#', text: 'Documentation', onClick: (e) => (e.preventDefault(), app.run('open_link', { url: 'https://docs.mirotalk.com' })) }),
+                    h('a', { href: '#', text: 'Documentation', onClick: (e) => (e.preventDefault(), app.run('open_link', { url: 'https://docs.mirotalk.com/mirotalk-desktop/' })) }),
                     h('a', { href: '#', text: 'Report an issue', onClick: (e) => (e.preventDefault(), app.run('open_link', { url: `${REPO}/issues` })) }),
                 ),
             ),
