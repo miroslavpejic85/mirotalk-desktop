@@ -1,0 +1,92 @@
+name: Bug report
+description: File a bug report and help us improve
+#labels: ["bug"]
+body:
+    - type: markdown
+      attributes:
+          value: |
+              This issue tracker is only for reporting bugs and tracking issues related to the source code.
+
+              **Before posting, please make sure to check if the same or similar bugs have already been reported.**
+
+              ⚠️ General questions regarding usage, installation, etc. should be posted in our [community forum](https://discord.gg/rgGYfeYW3N).
+
+              ℹ️ Meetings open in your browser and run on each MiroTalk server. If the problem happens inside the meeting itself, please report it in the repository of that MiroTalk project instead.
+    - type: textarea
+      attributes:
+          label: Describe the bug
+          description: A clear and concise description of what the bug is.
+      validations:
+          required: true
+    - type: textarea
+      attributes:
+          label: Steps to reproduce
+          description: Steps to reproduce the behavior.
+      validations:
+          required: true
+    - type: textarea
+      attributes:
+          label: Expected behavior
+          description: A clear and concise description of what you expected to happen.
+      validations:
+          required: true
+    - type: markdown
+      attributes:
+          value: '**Please select at least one operating system where the problem occurs.**'
+
+    - type: checkboxes
+      attributes:
+          label: Operating system
+          description: Please provide the operating system where the problem manifests.
+          options:
+              - label: Windows 10/11
+              - label: macOS (Apple Silicon)
+              - label: macOS (Intel)
+              - label: Linux
+    - type: input
+      attributes:
+          label: OS version
+          description: e.g. Windows 11 23H2, macOS 15.1, Ubuntu 24.04 (GNOME / KDE).
+      validations:
+          required: true
+    - type: dropdown
+      attributes:
+          label: Installed from
+          description: How did you install MiroTalk Desktop?
+          options:
+              - '--'
+              - 'GitHub Releases (.msi / .exe)'
+              - 'GitHub Releases (.dmg)'
+              - 'GitHub Releases (.deb / .rpm / .AppImage)'
+              - 'Built from source (npm run dev / npm run build)'
+      validations:
+          required: true
+    - type: checkboxes
+      attributes:
+          label: MiroTalk service
+          description: Which MiroTalk service(s) is the problem related to (if any)?
+          options:
+              - label: MiroTalk SFU
+              - label: MiroTalk P2P
+              - label: MiroTalk C2C
+              - label: MiroTalk BRO
+              - label: MiroTalk CME
+              - label: MiroTalk LK
+              - label: MiroTalk WEB
+              - label: Custom service
+              - label: Not service related (tray, window, settings, etc.)
+    - type: textarea
+      attributes:
+          label: Relevant log output
+          description: Please copy and paste any relevant log output, e.g. from the terminal when running the app or `npm run dev`. This will be automatically formatted into code, so no need for backticks.
+          render: shell
+    - type: textarea
+      attributes:
+          label: Additional context
+          description: Please provide more details in case they apply (such as the MiroTalk Desktop version, the server URL type, e.g. HTTPS / sub-path / self-signed, and the relevant parts of `config.json` with secrets and API keys removed).
+    - type: markdown
+      attributes:
+          value: |
+              **Attach images or screenshots**
+
+              If applicable, you can drag and drop images directly into this issue. Screenshots or videos can help illustrate the problem clearly.
