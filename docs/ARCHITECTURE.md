@@ -17,13 +17,13 @@ MiroTalk feature works the same as on the web.
 │                                 ┌──────────▼──┐ ┌────────▼───┐ ┌──────────┐  │
 │                                 │ urls        │ │ net        │ │ store /  │  │
 │                                 │ (validation,│ │ (probes,   │ │ secrets  │  │
-│                                 │  link build)│ │  Call-me)  │ │          │  │
+│                                 │  link build)│ │  CME)      │ │          │  │
 │                                 └─────────────┘ └────────────┘ └──────────┘  │
 │  tray / window / global shortcut / autostart / single instance               │
 └──────────────────────────────────────────────────────────────────────────────┘
           │ opens direct-join URLs in the browser   │ HTTPS probes (opt-in)
           ▼                                         ▼
-   MiroTalk SFU · P2P · C2C · BRO · Call-me · LK · WEB  (self-hosted or public)
+   MiroTalk SFU · P2P · C2C · BRO · CME · LK · WEB  (self-hosted or public)
 ```
 
 ## Modules
@@ -35,7 +35,7 @@ MiroTalk feature works the same as on the web.
 | `model.rs` | Config schema (`settings`, `instances`, `quickLinks`, `recent`), first-run defaults, `sanitize()` for anything read from disk. |
 | `store.rs` | Atomic JSON persistence (temp file + rename, `0600` on Unix, corrupt files kept aside). |
 | `secrets.rs` | API keys in the OS credential store (Keychain / Credential Manager / Secret Service). |
-| `net.rs` | Status probes and the Call-me presence API. No redirects, short timeouts, capped bodies. |
+| `net.rs` | Status probes and the CME presence API. No redirects, short timeouts, capped bodies. |
 | `state.rs` | Shared state; `update()` validates, then saves, and only then commits a config change. |
 | `window.rs`, `tray.rs` | Tray icon and menu, popup placement next to the tray, hide-on-blur, close-to-tray. |
 | `actions.rs` | Behavior shared by the tray, global shortcut and UI: start meeting, instant meeting, status checks, notifications. |

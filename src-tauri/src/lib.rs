@@ -5,7 +5,7 @@
 //! * `urls`     - URL validation, room rules and meeting link builders
 //! * `model`    - persistent config model; `store` reads/writes it
 //! * `secrets`  - API keys in the OS credential store
-//! * `net`      - status probes and the Call-me presence API
+//! * `net`      - status probes and the CME presence API
 //! * `state`    - shared app state; `window`/`tray` - the desktop shell
 //! * `actions`  - behavior shared by tray, shortcut and UI; `commands` - IPC
 

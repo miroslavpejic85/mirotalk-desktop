@@ -1,4 +1,4 @@
-//! Network calls: liveness probes and the optional Call-me presence API.
+//! Network calls: liveness probes and the optional CME presence API.
 //!
 //! Requests only go to servers the user configured, never follow redirects
 //! (a redirect to a login page already proves the server is up), have short
@@ -137,7 +137,7 @@ struct ConnectedResponse {
     connected: Vec<String>,
 }
 
-/// Call-me `GET /api/v1/connected?user=<me>` (needs the server's API key).
+/// CME `GET /api/v1/connected?user=<me>` (needs the server's API key).
 /// The server answers with one call link per online user, including the
 /// room and host password when the server requires them.
 pub async fn callme_online(

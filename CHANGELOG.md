@@ -18,11 +18,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   copy or email the invite link.
 - Join a meeting from any link or from a room name on a chosen server.
 - Recent meetings with rejoin, copy and remove.
-- Server management for MiroTalk SFU, P2P, C2C, BRO, Call-me, LK, WEB and custom services:
+- Server management for MiroTalk SFU, P2P, C2C, BRO, CME, LK, WEB and custom services:
   - multiple instances of each;
   - online/offline status;
   - reordering and a default server.
-- Call-me "Who is online" with one-click calls (uses the server API key, stored in the OS
+- CME "Who is online" with one-click calls (uses the server API key, stored in the OS
   keychain).
 - Quick links to web pages, app links (`zoommtg:`, `msteams:`…) and installed apps.
 - Settings:

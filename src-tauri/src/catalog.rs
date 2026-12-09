@@ -124,7 +124,7 @@ pub const CATALOG: &[ServiceType] = &[
     },
     ServiceType {
         kind: ServiceKind::Callme,
-        label: "MiroTalk Call-me",
+        label: "MiroTalk CME",
         short: "CME",
         description: "Call people who are online by username",
         color: "#0ea5a4",

@@ -1,4 +1,4 @@
-// Call-me presence: people online on a Call-me server, one click to call.
+// CME presence: people online on a CME server, one click to call.
 // Uses the server's own API (GET /api/v1/connected) - nothing is simulated.
 
 import { h, icon, iconButton, toast } from '../dom.js';

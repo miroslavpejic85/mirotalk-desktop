@@ -18,7 +18,7 @@ A tiny tray app to start or join meetings on **your own** MiroTalk servers in se
 
 - 🪶 **Tiny and fast.** About 6 MB on macOS, starts in the tray, no bundled browser.
 - ⚡ **One click to meet.** Create, join or rejoin a meeting from a compact popup.
-- 🧩 **All of MiroTalk in one place.** SFU, P2P, C2C, BRO, Call-me, LK and WEB.
+- 🧩 **All of MiroTalk in one place.** SFU, P2P, C2C, BRO, CME, LK and WEB.
 - 🏠 **Self-hosting first.** Add your personal, company or public servers, as many as you like.
 - 🔒 **Private by design.** No account, no telemetry, API keys in your OS keychain.
 - 🖥️ **Feels native.** Global shortcut, launch at login, notifications, light and dark themes.
@@ -66,7 +66,7 @@ Download the latest installer from
   links are stored, never your name.
 - **Servers.** Any number of instances of each service, with online/offline status, an Open
   button, reordering and a default server.
-- **Who is online (Call-me).** With the server's API key, see who is online and call them in
+- **Who is online (CME).** With the server's API key, see who is online and call them in
   one click.
 - **Quick links.** Google Meet, Zoom, Teams or any URL, app links like `zoommtg:` and
   `msteams:`, or installed applications.
@@ -86,7 +86,7 @@ Download the latest installer from
 | [MiroTalk P2P](https://github.com/miroslavpejic85/mirotalk) | ✅ name, mic, camera | `/stats` | |
 | [MiroTalk C2C](https://github.com/miroslavpejic85/mirotalkc2c) | ✅ name | `/` | |
 | [MiroTalk BRO](https://github.com/miroslavpejic85/mirotalkbro) | ✅ broadcast + viewer link | `/api/v1/config` | |
-| [MiroTalk Call-me](https://github.com/miroslavpejic85/call-me) | ✅ room | `/` | Who is online (API key) |
+| [MiroTalk CME](https://github.com/miroslavpejic85/call-me) | ✅ room | `/` | Who is online (API key) |
 | [MiroTalk LK](https://github.com/miroslavpejic85/mirotalk-lk) | ✅ name, mic, camera | `/healthz` | |
 | [MiroTalk WEB](https://github.com/miroslavpejic85/mirotalkwebrtc) | open | `/` | |
 | Custom | open | `/` | |
