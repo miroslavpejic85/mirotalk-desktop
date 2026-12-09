@@ -1,0 +1,19 @@
+{
+  "name": "mirotalk-desktop",
+  "private": true,
+  "version": "0.1.0",
+  "description": "MiroTalk Desktop - a lightweight tray companion for the MiroTalk ecosystem. Simple. Click. Meet.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "icons": "tauri icon assets/app-icon.svg -o src-tauri/icons && rm -rf src-tauri/icons/android src-tauri/icons/ios && tauri icon assets/tray-icon.svg -o .icons-tmp/tray --png 64 && tauri icon assets/tray-template.svg -o .icons-tmp/tpl --png 64 && node -e \"const f=require('fs');f.copyFileSync('.icons-tmp/tray/64x64.png','src-tauri/icons/tray.png');f.copyFileSync('.icons-tmp/tpl/64x64.png','src-tauri/icons/tray-template.png');f.rmSync('.icons-tmp',{recursive:true})\"",
+    "test": "cargo test --manifest-path src-tauri/Cargo.toml",
+    "lint": "cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings && cargo fmt --manifest-path src-tauri/Cargo.toml --check",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

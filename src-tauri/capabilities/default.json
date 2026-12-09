@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Minimal permissions for the popup. All privileged work (opening URLs, clipboard, notifications, shortcuts, autostart) happens in Rust commands that validate their input; the webview gets no direct plugin access.",
+  "windows": ["main"],
+  "permissions": ["core:event:default", "core:window:allow-start-dragging"]
+}

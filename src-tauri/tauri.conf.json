@@ -1,0 +1,54 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "MiroTalk Desktop",
+  "version": "0.1.0",
+  "identifier": "com.mirotalk.desktop",
+  "build": {
+    "frontendDist": "../src"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "MiroTalk Desktop",
+        "width": 360,
+        "height": 600,
+        "minWidth": 340,
+        "minHeight": 480,
+        "maxWidth": 520,
+        "resizable": true,
+        "maximizable": false,
+        "decorations": false,
+        "visible": false,
+        "skipTaskbar": true,
+        "center": true,
+        "shadow": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src ipc: http://ipc.localhost; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'",
+      "freezePrototype": true
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "SocialNetworking",
+    "shortDescription": "Simple. Click. Meet.",
+    "longDescription": "A lightweight tray companion for the MiroTalk ecosystem: start or join MiroTalk meetings on your own servers in seconds.",
+    "copyright": "Copyright (c) MiroTalk contributors. AGPL-3.0.",
+    "licenseFile": "../LICENSE",
+    "homepage": "https://github.com/miroslavpejic85/mirotalk-desktop",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "macOS": {
+      "minimumSystemVersion": "10.15"
+    }
+  }
+}
