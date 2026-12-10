@@ -60,7 +60,8 @@ pub struct ServiceType {
     pub health_path: Option<&'static str>,
     pub capabilities: &'static [Capability],
     pub auth: AuthKind,
-    pub docs_url: &'static str,
+    /// Project documentation; `None` hides the link (e.g. custom services).
+    pub docs_url: Option<&'static str>,
 }
 
 impl ServiceType {
@@ -84,7 +85,7 @@ pub const CATALOG: &[ServiceType] = &[
         health_path: Some("/stats"),
         capabilities: MEETING,
         auth: AuthKind::None,
-        docs_url: "https://docs.mirotalk.com/mirotalk-sfu/",
+        docs_url: Some("https://docs.mirotalk.com/mirotalk-sfu/"),
     },
     ServiceType {
         kind: ServiceKind::P2p,
@@ -96,7 +97,7 @@ pub const CATALOG: &[ServiceType] = &[
         health_path: Some("/stats"),
         capabilities: MEETING,
         auth: AuthKind::None,
-        docs_url: "https://docs.mirotalk.com/mirotalk-p2p/",
+        docs_url: Some("https://docs.mirotalk.com/mirotalk-p2p/"),
     },
     ServiceType {
         kind: ServiceKind::C2c,
@@ -108,7 +109,7 @@ pub const CATALOG: &[ServiceType] = &[
         health_path: Some("/"),
         capabilities: &[Open, CreateMeeting, JoinMeeting],
         auth: AuthKind::None,
-        docs_url: "https://docs.mirotalk.com/mirotalk-c2c/",
+        docs_url: Some("https://docs.mirotalk.com/mirotalk-c2c/"),
     },
     ServiceType {
         kind: ServiceKind::Bro,
@@ -120,7 +121,7 @@ pub const CATALOG: &[ServiceType] = &[
         health_path: Some("/api/v1/config"),
         capabilities: &[Open, CreateMeeting, JoinMeeting],
         auth: AuthKind::None,
-        docs_url: "https://docs.mirotalk.com/mirotalk-bro/",
+        docs_url: Some("https://docs.mirotalk.com/mirotalk-bro/"),
     },
     ServiceType {
         kind: ServiceKind::Callme,
@@ -132,7 +133,7 @@ pub const CATALOG: &[ServiceType] = &[
         health_path: Some("/"),
         capabilities: &[Open, CreateMeeting, JoinMeeting, Presence],
         auth: AuthKind::ApiKeyOptional,
-        docs_url: "https://docs.mirotalk.com/mirotalk-cme/",
+        docs_url: Some("https://docs.mirotalk.com/mirotalk-cme/"),
     },
     ServiceType {
         kind: ServiceKind::Lk,
@@ -144,7 +145,7 @@ pub const CATALOG: &[ServiceType] = &[
         health_path: Some("/healthz"),
         capabilities: MEETING,
         auth: AuthKind::None,
-        docs_url: "https://docs.mirotalk.com/mirotalk-lk/",
+        docs_url: Some("https://docs.mirotalk.com/mirotalk-lk/"),
     },
     ServiceType {
         kind: ServiceKind::Web,
@@ -156,7 +157,7 @@ pub const CATALOG: &[ServiceType] = &[
         health_path: Some("/"),
         capabilities: &[Open],
         auth: AuthKind::None,
-        docs_url: "https://docs.mirotalk.com/mirotalk-web/",
+        docs_url: Some("https://docs.mirotalk.com/mirotalk-web/"),
     },
     ServiceType {
         kind: ServiceKind::Custom,
@@ -168,7 +169,7 @@ pub const CATALOG: &[ServiceType] = &[
         health_path: Some("/"),
         capabilities: &[Open],
         auth: AuthKind::None,
-        docs_url: "https://docs.mirotalk.com/",
+        docs_url: None,
     },
 ];
 

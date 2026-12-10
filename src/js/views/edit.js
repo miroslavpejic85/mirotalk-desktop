@@ -29,20 +29,22 @@ export function serverView(app, params) {
     const isDefault = existing && app.settings.defaultInstance === existing.id;
     state.makeDefault = Boolean(isDefault);
     const defaultBox = h('div');
+    const docsBox = h('div');
 
     function renderType() {
         const t = type();
         nameInput.placeholder = t.label;
         typeInfo.replaceChildren(
             h('p', { class: 'hint', text: t.description }),
-            t.demoUrl &&
-                h(
-                    'p',
-                    { class: 'hint' },
-                    'Self-hosting? Enter your server URL. To try it out, ',
-                    h('a', { href: '#', text: `use the public demo`, onClick: (e) => (e.preventDefault(), (urlInput.value = t.demoUrl)) }),
-                    '.',
-                ),
+            t.demoUrl
+                ? h(
+                      'p',
+                      { class: 'hint' },
+                      'Self-hosting? Enter your server URL. To try it out, ',
+                      h('a', { href: '#', text: `use the public demo`, onClick: (e) => (e.preventDefault(), (urlInput.value = t.demoUrl)) }),
+                      '.',
+                  )
+                : '',
         );
         keyBox.replaceChildren();
         if (t.auth === 'apiKeyOptional') {
@@ -53,6 +55,11 @@ export function serverView(app, params) {
         }
         defaultBox.replaceChildren(
             t.capabilities.includes('createMeeting') ? toggle('Default for new meetings', state.makeDefault, (v) => (state.makeDefault = v)) : h('span'),
+        );
+        docsBox.replaceChildren(
+            t.docsUrl
+                ? h('p', { class: 'hint' }, h('a', { href: '#', text: 'Documentation', onClick: (e) => (e.preventDefault(), app.run('open_link', { url: t.docsUrl })) }))
+                : '',
         );
     }
 
@@ -114,7 +121,7 @@ export function serverView(app, params) {
             field('Name', nameInput),
             keyBox,
             defaultBox,
-            h('p', { class: 'hint' }, h('a', { href: '#', text: 'Documentation', onClick: (e) => (e.preventDefault(), app.run('open_link', { url: type().docsUrl })) })),
+            docsBox,
         ),
         h(
             'footer',
