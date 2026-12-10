@@ -1,7 +1,7 @@
 {
   "name": "mirotalk-desktop",
   "private": true,
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "MiroTalk Desktop - a lightweight tray companion for the MiroTalk ecosystem. Simple. Click. Meet.",
   "license": "AGPL-3.0-only",
   "type": "module",
