@@ -703,6 +703,33 @@ input.narrow {
 .invite-actions {
     display: flex;
     gap: 6px;
+    flex-wrap: wrap;
+}
+
+.invite-qr {
+    text-align: center;
+}
+
+.invite-qr img {
+    display: block;
+    width: 232px;
+    max-width: 100%;
+    aspect-ratio: 1;
+    margin: 4px auto;
+}
+
+.invite-qr img[hidden] {
+    display: none;
+}
+
+.invite .invite-url,
+.invite .invite-qr img {
+    transition: opacity 0.15s;
+}
+
+.invite.stale .invite-url,
+.invite.stale .invite-qr img {
+    opacity: 0.4;
 }
 
 .link-row {

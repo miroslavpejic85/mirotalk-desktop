@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- Show a locally generated invite QR code when creating a meeting, for joining from a phone.
+
 ### Fixed
 
 - Removed the literal `null` shown under the service description when adding a Custom service.

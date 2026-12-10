@@ -104,6 +104,7 @@ pub fn run() {
             commands::delete_quick_link,
             commands::open_quick_link,
             commands::meeting_links,
+            commands::invite_qr,
             commands::start_meeting,
             commands::join_meeting,
             commands::rejoin_recent,

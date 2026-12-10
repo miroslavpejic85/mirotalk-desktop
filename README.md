@@ -39,7 +39,8 @@ Download the latest installer from
 
 1. **Open** the app from the tray icon, or press `Ctrl/⌘+Shift+M`.
 2. **Add your server** with *Add server…*, or keep the public demo servers to try it out.
-3. **Click Create Meeting.** Copy the invite link and start. That's it.
+3. **Click Create Meeting.** Copy the invite link or show its QR code for a phone to scan, then start.
+   The phone must be able to reach the selected server.
 
 ## Documentation
 

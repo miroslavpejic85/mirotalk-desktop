@@ -302,6 +302,23 @@ pub fn meeting_links(
     urls::build_meeting(inst.kind, &inst.base_url, &room, &opts).map_err(|e| e.to_string())
 }
 
+fn invite_qr_code(url: &str) -> CmdResult<qrcode::QrCode> {
+    if url.len() > COPY_MAX {
+        return Err("Link too long".into());
+    }
+    let url = urls::validate_external(url, false).map_err(|e| e.to_string())?;
+    qrcode::QrCode::new(url.as_bytes()).map_err(|e| format!("Cannot generate QR code: {e}"))
+}
+
+/// SVG QR code (dark on white, with quiet zone) for a web invite link.
+#[tauri::command]
+pub fn invite_qr(url: String) -> CmdResult<String> {
+    Ok(invite_qr_code(&url)?
+        .render::<qrcode::render::svg::Color>()
+        .module_dimensions(1, 1)
+        .build())
+}
+
 #[tauri::command]
 pub fn start_meeting(
     app: AppHandle,
@@ -460,4 +477,53 @@ pub fn hide_window(app: AppHandle) {
 #[tauri::command]
 pub fn quit_app(app: AppHandle) {
     app.exit(0);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{invite_qr, invite_qr_code};
+
+    #[test]
+    fn invite_qr_encodes_the_exact_link() {
+        for url in [
+            "https://sfu.mirotalk.com/join/Daily%20Standup",
+            "https://example.com/home?id=room-123",
+            "https://example.com/?room=caf%C3%A9",
+        ] {
+            let code = invite_qr_code(url).unwrap();
+            let width = code.width();
+            let scale = 4;
+            let size = (width + 8) * scale;
+            let mut image = vec![255; size * size];
+            for (i, color) in code.to_colors().iter().enumerate() {
+                if *color == qrcode::Color::Dark {
+                    let (x, y) = (i % width, i / width);
+                    for dy in 0..scale {
+                        for dx in 0..scale {
+                            image[((y + 4) * scale + dy) * size + (x + 4) * scale + dx] = 0;
+                        }
+                    }
+                }
+            }
+            let mut decoder = quircs::Quirc::default();
+            let decoded = decoder
+                .identify(size, size, &image)
+                .next()
+                .unwrap()
+                .unwrap()
+                .decode()
+                .unwrap();
+            assert_eq!(decoded.payload, url.as_bytes());
+        }
+    }
+
+    #[test]
+    fn invite_qr_renders_svg_and_rejects_bad_input() {
+        let svg = invite_qr("https://example.com/join/r1".into()).unwrap();
+        assert!(svg.contains("<svg") && svg.contains("viewBox"));
+        assert!(invite_qr("javascript:alert(1)".into()).is_err());
+        assert!(invite_qr(format!("https://example.com/{}", "x".repeat(10_000))).is_err());
+        // Within the length cap, but beyond QR capacity.
+        assert!(invite_qr(format!("https://example.com/{}", "x".repeat(5_000))).is_err());
+    }
 }

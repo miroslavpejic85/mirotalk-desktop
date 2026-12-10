@@ -51,7 +51,21 @@ export function createView(app, params) {
     const roomInput = h('input', { type: 'text', spellcheck: 'false', autocomplete: 'off', maxlength: 64, 'aria-label': 'Room name' });
     const inviteText = h('output', { class: 'invite-url' });
     const error = h('p', { class: 'error', role: 'alert' });
-    const startBtn = h('button', { class: 'btn primary block', type: 'button', onClick: start });
+    const startBtn = h('button', { class: 'btn primary block', type: 'button', disabled: true, onClick: start });
+    const copyBtn = h('button', { class: 'btn small', type: 'button', disabled: true, onClick: copyInvite }, icon('copy'), 'Copy link');
+    const emailBtn = h('button', { class: 'btn small', type: 'button', disabled: true, onClick: emailInvite }, icon('mail'), 'Email');
+    const qrBtn = h('button', { class: 'btn small', type: 'button', disabled: true, 'aria-expanded': 'false', 'aria-controls': 'invite-qr', text: 'Show QR code', onClick: toggleQr });
+    const qrImg = h('img', { alt: 'QR code for the meeting invite link', hidden: true });
+    const qrError = h('p', { class: 'error', role: 'alert' });
+    const qrPanel = h('div', { id: 'invite-qr', class: 'invite-qr', hidden: true }, qrImg, qrError, h('p', { class: 'hint', text: 'Scan with your phone camera to join.' }));
+    const inviteBox = h(
+        'div',
+        { class: 'invite' },
+        h('span', { class: 'field-label', text: 'Invite link' }),
+        inviteText,
+        h('div', { class: 'invite-actions' }, copyBtn, emailBtn, qrBtn),
+        qrPanel,
+    );
     const mediaBox = h('div');
     const instance = () => app.instance(state.instanceId);
 
@@ -62,8 +76,63 @@ export function createView(app, params) {
     }
 
     let seq = 0;
+    let qrSeq = 0;
+    let qrUrl = null;
+    let qrVisible = false;
+    let debounce;
+
+    function setLinkActions(enabled) {
+        startBtn.disabled = copyBtn.disabled = emailBtn.disabled = qrBtn.disabled = !enabled;
+    }
+
+    // Keeps the previous link and QR on screen (faded) until the new one
+    // arrives, so typing a room name does not make the panel jump.
+    function markStale() {
+        ++seq;
+        ++qrSeq;
+        state.links = null;
+        inviteBox.classList.add('stale');
+        inviteBox.setAttribute('aria-busy', 'true');
+        setLinkActions(false);
+    }
+
+    function clearQr() {
+        ++qrSeq;
+        qrUrl = null;
+        qrImg.hidden = true;
+        qrImg.removeAttribute('src');
+    }
+
+    async function renderQr() {
+        const url = state.links?.inviteUrl;
+        if (!qrVisible || !url || url === qrUrl) return;
+        const mine = ++qrSeq;
+        try {
+            const svg = await invoke('invite_qr', { url });
+            if (mine !== qrSeq) return;
+            qrImg.src = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+            qrImg.hidden = false;
+            qrUrl = url;
+            qrError.textContent = '';
+        } catch (err) {
+            if (mine !== qrSeq) return;
+            clearQr();
+            qrError.textContent = errorText(err);
+        }
+    }
+
+    function toggleQr() {
+        qrVisible = !qrVisible;
+        qrPanel.hidden = !qrVisible;
+        qrBtn.textContent = qrVisible ? 'Hide QR code' : 'Show QR code';
+        qrBtn.setAttribute('aria-expanded', String(qrVisible));
+        if (qrVisible && qrUrl !== state.links?.inviteUrl) clearQr();
+        renderQr();
+    }
+
     async function refreshLinks(room) {
-        const mine = ++seq;
+        markStale();
+        const mine = seq;
         try {
             const links = await invoke('meeting_links', { instanceId: state.instanceId, room: room || null });
             if (mine !== seq) return;
@@ -72,23 +141,29 @@ export function createView(app, params) {
             if (!room) roomInput.value = links.room;
             inviteText.textContent = links.inviteUrl;
             error.textContent = '';
-            startBtn.disabled = false;
+            setLinkActions(true);
+            renderQr();
         } catch (err) {
             if (mine !== seq) return;
-            state.links = null;
             inviteText.textContent = '';
             error.textContent = errorText(err);
-            startBtn.disabled = true;
+            clearQr();
+        } finally {
+            if (mine === seq) {
+                inviteBox.classList.remove('stale');
+                inviteBox.removeAttribute('aria-busy');
+            }
         }
     }
 
-    let debounce;
     roomInput.addEventListener('input', () => {
         clearTimeout(debounce);
+        markStale();
         debounce = setTimeout(() => refreshLinks(roomInput.value.trim()), 200);
     });
 
     const serviceSelect = select(serviceOptions(app, instances), state.instanceId, (id) => {
+        clearTimeout(debounce);
         state.instanceId = id;
         renderService();
         refreshLinks(roomInput.value.trim());
@@ -106,7 +181,7 @@ export function createView(app, params) {
         if (!state.links) return;
         startBtn.disabled = true;
         const ok = await app.run('start_meeting', { instanceId: state.instanceId, room: state.room, audio: state.audio, video: state.video });
-        startBtn.disabled = false;
+        startBtn.disabled = !state.links;
         if (ok) {
             toast('Meeting opened in your browser', 'ok');
             app.back();
@@ -126,22 +201,15 @@ export function createView(app, params) {
             field('Service', serviceSelect),
             field(
                 'Room',
-                h('div', { class: 'input-group' }, roomInput, iconButton('refresh', 'New random room', () => ((roomInput.value = ''), refreshLinks(null)))),
+                h('div', { class: 'input-group' }, roomInput, iconButton('refresh', 'New random room', () => {
+                    clearTimeout(debounce);
+                    roomInput.value = '';
+                    refreshLinks(null);
+                })),
             ),
             error,
             mediaBox,
-            h(
-                'div',
-                { class: 'invite' },
-                h('span', { class: 'field-label', text: 'Invite link' }),
-                inviteText,
-                h(
-                    'div',
-                    { class: 'invite-actions' },
-                    h('button', { class: 'btn small', type: 'button', onClick: copyInvite }, icon('copy'), 'Copy link'),
-                    h('button', { class: 'btn small', type: 'button', onClick: emailInvite }, icon('mail'), 'Email'),
-                ),
-            ),
+            inviteBox,
             nameHint(app),
         ),
         h('footer', { class: 'foot actions' }, startBtn),
